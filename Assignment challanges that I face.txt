@@ -1,0 +1,6 @@
+1. Generate good formatted resume suing custom code
+2. Response back 2 seperate binary data(the resume and coverletter pdf) using webhook. Then finally find a way by convering them into base64 string.
+3. Send the mail with 2 seperate pdf file because it send 1st one after finishing generation  but the 2nd filed got empty as it need more time to generate,I tried to use wait node and merge node but it dosen't work properly so
+finally I sned the resume and coverletter seperately.
+4. Authentication system using google sheet was bit complex. It was a little problemistic to communicate the workflow logic  with webapp using prompt. I think it'll be good if I can code that stuff manusally or can using the supabase or firebase for authentication.
+5. ApI limitations on autneticationa and ppdf4me during test.

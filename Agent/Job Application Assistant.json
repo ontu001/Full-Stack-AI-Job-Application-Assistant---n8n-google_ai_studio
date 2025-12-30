@@ -1,0 +1,722 @@
+{
+  "name": "Job Application Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1GAfHtPRLhsE4LLf4NuyJCS1bF4iEL2b08Qe_o9OB7Go",
+          "mode": "list",
+          "cachedResultName": "KraftVen Job Assistant authentication db",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GAfHtPRLhsE4LLf4NuyJCS1bF4iEL2b08Qe_o9OB7Go/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "authrntication",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GAfHtPRLhsE4LLf4NuyJCS1bF4iEL2b08Qe_o9OB7Go/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -720,
+        192
+      ],
+      "id": "7620b450-70a0-40d4-890a-aa5c1859aa18",
+      "name": "Get rows",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WK6XOvcKlbElnPFU",
+          "name": "Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1GAfHtPRLhsE4LLf4NuyJCS1bF4iEL2b08Qe_o9OB7Go",
+          "mode": "list",
+          "cachedResultName": "KraftVen Job Assistant authentication db",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GAfHtPRLhsE4LLf4NuyJCS1bF4iEL2b08Qe_o9OB7Go/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "authrntication",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GAfHtPRLhsE4LLf4NuyJCS1bF4iEL2b08Qe_o9OB7Go/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "username": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('username', ``, 'string') }}",
+            "email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('email', ``, 'string') }}",
+            "password": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('password', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "password",
+              "displayName": "password",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -576,
+        192
+      ],
+      "id": "451ad1e3-1d79-4f20-a228-d1c3b48d67d9",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WK6XOvcKlbElnPFU",
+          "name": "Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook1').item.json.body.user_email }}",
+        "subject": "=Thanks for using Kraftven.\nPlease Download your Resume",
+        "emailType": "text",
+        "message": "Thnaks for choosing our service",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "resume"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -224,
+        592
+      ],
+      "id": "0a44296f-2d45-463c-ad5c-b89316dc863b",
+      "name": "Send a message1",
+      "webhookId": "97d35dcf-46b5-4b78-bb74-a48885cf994f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qXR7EVKkUSeeKuQ9",
+          "name": "Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "binaryPropertyName": "coverletter",
+        "destinationKey": "coverletter_base64",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -224,
+        976
+      ],
+      "id": "18cc2f14-6c00-4353-b3a4-5982301b30ca",
+      "name": "Extract from File2"
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "binaryPropertyName": "resume",
+        "destinationKey": "resume_base64",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -224,
+        784
+      ],
+      "id": "eefd6cc7-e0f7-40f1-9c7a-a1dc431cc7cb",
+      "name": "Extract from File1"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        0,
+        880
+      ],
+      "id": "fd900d23-ec99-4a78-9598-37a3320be629",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "resource": "convert",
+        "operation": "Convert HTML To PDF",
+        "inputDataType": "htmlCode",
+        "htmlCode": "={{ $json.html_content }}",
+        "docName": "coverletter.html",
+        "indexFilePath": "coverletter",
+        "outputFileName": "coverletter.pdf",
+        "binaryDataName": "coverletter"
+      },
+      "type": "n8n-nodes-pdf4me.PDF4me",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        1072
+      ],
+      "id": "ef2a19da-b856-4d42-973e-ddadafa16928",
+      "name": "Coverletter",
+      "credentials": {
+        "pdf4meApi": {
+          "id": "GjgSUuRifUA8N87g",
+          "name": "Dihan"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "convert",
+        "operation": "Convert HTML To PDF",
+        "inputDataType": "htmlCode",
+        "htmlCode": "={{ $json.html_content }}",
+        "docName": "resume.html",
+        "indexFilePath": "resume",
+        "outputFileName": "resume.pdf",
+        "binaryDataName": "resume"
+      },
+      "type": "n8n-nodes-pdf4me.PDF4me",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        688
+      ],
+      "id": "790e2040-50f0-464b-b006-62fe06185d8e",
+      "name": "Resume",
+      "credentials": {
+        "pdf4meApi": {
+          "id": "GjgSUuRifUA8N87g",
+          "name": "Dihan"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the plain text from the previous AI node\nconst plainText = $input.first().json.output.coverletter;\n\nfunction generateCoverLetterHTML(text) {\n  if (!text) return \"<html><body>No content found</body></html>\";\n\n  // 1. Clean the text and split into paragraphs\n  const paragraphs = text.trim().split(/\\n\\s*\\n/);\n\n  // 2. Format the body\n  let formattedBody = paragraphs.map((p, index) => {\n    // The first paragraph is often the contact info/header\n    if (index === 0) {\n      return `<div class=\"letter-header\">${p.replace(/\\n/g, '<br>')}</div>`;\n    }\n    // The last paragraph is often the sign-off (Sincerely, etc.)\n    if (index === paragraphs.length - 1) {\n      return `<div class=\"letter-signoff\">${p.replace(/\\n/g, '<br>')}</div>`;\n    }\n    // Standard paragraphs\n    return `<p>${p.replace(/\\n/g, '<br>')}</p>`;\n  }).join('\\n');\n\n  // 3. Final HTML Template with \"Letter\" styling\n  return `\n    <!DOCTYPE html>\n    <html>\n      <head>\n        <style>\n          body { \n            font-family: 'Georgia', 'Times New Roman', serif; \n            line-height: 1.6; \n            color: #222; \n            padding: 60px 80px; /* Standard letter margins */\n          }\n          .letter-header { \n            margin-bottom: 30px; \n            text-align: left;\n          }\n          .letter-signoff { \n            margin-top: 30px; \n          }\n          p { \n            margin-bottom: 1.2em; \n            text-align: justify;\n          }\n          .date {\n            margin-bottom: 20px;\n            display: block;\n          }\n        </style>\n      </head>\n      <body>\n        <span class=\"date\">${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>\n        ${formattedBody}\n      </body>\n    </html>\n  `;\n}\n\n// Return the formatted HTML to the next node\nreturn {\n  html_content: generateCoverLetterHTML(plainText)\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -672,
+        1072
+      ],
+      "id": "349b7a0f-d4d2-4c90-a65f-b778dcfd04b6",
+      "name": "coverletter html generator"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the plain text from the previous AI node\nconst plainText = $input.first().json.output.resume;\n\nfunction generateResumeHTML(text) {\n  if (!text) return \"<html><body>No content found</body></html>\";\n\n  // Replace em dash and bullets\n  text = text.replace(/–/g, '-').replace(/•/g, '*').replace(/●/g, '*');\n\n  // Split into lines, strip, filter empty\n  const lines = text.split('\\n').map(l => l.trim()).filter(l => l);\n\n  const formattedLines = [];\n  let currentSection = '';\n  let inList = false;\n  let headerDone = false;\n\n  let i = 0;\n  while (i < lines.length) {\n    let line = lines[i];\n\n    if (!headerDone) {\n      if (line.includes('Data Analyst/ Business Analyst')) {\n        i++;\n        continue;\n      }\n      if (line === 'ROHNAUR RAHMAN') {\n        formattedLines.push(`<h1 style=\"text-align: center; font-size: 28pt; margin-bottom: 5px;\">${line}</h1>`);\n        i++;\n        const contact = lines[i]; i++;\n        const link1 = lines[i]; i++;\n        const link2 = lines[i]; i++;\n        const location = lines[i]; i++;\n        const contactParts = [location, contact.split('|')[0].trim(), contact.split('|')[1].trim(),\n          `<a href=\"${link1}\">${link1.replace('https://www.', '').split('/')[0]}</a>`,\n          `<a href=\"${link2}\">${link2.replace('https://', '').split('/')[0]}</a>`];\n        formattedLines.push(`<p style=\"text-align: center; font-size: 11pt; margin-top: 0;\">${contactParts.join(' | ')}</p>`);\n        headerDone = true;\n        continue;\n      }\n    }\n\n    // Detect sections\n    const sectionTitles = ['Skills', 'Projects', 'Work Experience', 'Education'];\n    if (sectionTitles.includes(line)) {\n      if (inList) {\n        formattedLines.push('</ul>');\n        inList = false;\n      }\n      formattedLines.push(`<h2 style=\"font-size: 14pt; border-bottom: 1px solid #eee; margin-top: 20px; margin-bottom: 10px; text-transform: uppercase;\">${line}</h2>`);\n      currentSection = line;\n      i++;\n      continue;\n    }\n\n    // Detect sub-headers (title, then optional date on next line)\n    if (currentSection && !line.startsWith('*') && i + 1 < lines.length && !lines[i + 1].startsWith('*')) {\n      const title = line;\n      i++;\n      let date = '';\n      if (i < lines.length && /\\d{4}/.test(lines[i]) && !lines[i].startsWith('*')) {\n        date = lines[i];\n        i++;\n      }\n      if (inList) {\n        formattedLines.push('</ul>');\n        inList = false;\n      }\n      formattedLines.push(`<h3 style=\"font-size: 12pt; margin-bottom: 0;\">${title}</h3>`);\n      if (date) {\n        formattedLines.push(`<p style=\"font-style: italic; font-size: 11pt; margin-top: 0; margin-bottom: 10px;\">${date}</p>`);\n      }\n      continue;\n    }\n\n    // Handle bullets with multi-line merge\n    if (line.startsWith('*') || line === '*') {\n      let content = '';\n      if (line === '*') {\n        i++;\n        if (i < lines.length) content = lines[i].trim();\n      } else {\n        content = line.slice(1).trim();\n      }\n      i++;\n      // Merge next lines if not new bullet or section\n      while (i < lines.length && !lines[i].startsWith('*') && !sectionTitles.includes(lines[i]) && !/\\d{4}/.test(lines[i])) {\n        content += ' ' + lines[i].trim();\n        i++;\n      }\n      if (!inList) {\n        formattedLines.push('<ul style=\"padding-left: 20px; list-style-type: disc; margin-top: 0; margin-bottom: 10px;\">');\n        inList = true;\n      }\n      // If content has ' - ', bold the first part\n      if (content.includes(' - ')) {\n        const [boldPart, rest] = content.split(' - ', 2);\n        content = `<strong>${boldPart}</strong> - ${rest}`;\n      }\n      formattedLines.push(`<li style=\"font-size: 11pt;\">${content}</li>`);\n      continue;\n    }\n\n    // Handle Majors or other paragraphs\n    formattedLines.push(`<p style=\"font-size: 11pt;\">${line}</p>`);\n    i++;\n  }\n\n  if (inList) {\n    formattedLines.push('</ul>');\n  }\n\n  const body = formattedLines.join('\\n');\n\n  // Final HTML Wrapper\n  return `\n    <!DOCTYPE html>\n    <html>\n    <head>\n      <style>\n        body { font-family: 'Arial', sans-serif; line-height: 1.4; color: #333; padding: 40px 60px; max-width: 8.5in; font-size: 11pt; }\n        h1 { font-size: 28pt; margin: 0; text-align: center; }\n        h2 { font-size: 14pt; border-bottom: 1px solid #ddd; margin: 20px 0 10px; text-transform: uppercase; }\n        h3 { font-size: 12pt; margin: 0; }\n        p { margin: 0 0 5px; }\n        ul { margin: 0 0 10px; padding-left: 20px; }\n        li { margin-bottom: 5px; }\n        a { color: #0000ee; text-decoration: underline; }\n      </style>\n    </head>\n    <body>\n      ${body}\n    </body>\n    </html>\n  `;\n}\n\n// Return the formatted HTML to the next node\nreturn {\n  html_content: generateResumeHTML(plainText)\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -672,
+        688
+      ],
+      "id": "1d403819-dbbd-4630-89bf-60711b702152",
+      "name": "resume html generator"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "\n{\n\"coverletter\": \"Cover letter content\",\n\"resume\":\"resume content\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -896,
+        1104
+      ],
+      "id": "a254370a-98bf-4fa4-8ac7-ba53f0236079",
+      "name": "Custom Output"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1024,
+        1104
+      ],
+      "id": "2c6adf93-36d3-4e63-b2fe-56041c5d0883",
+      "name": "2.5 Flash",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "52VyEvAycOSZZ6mR",
+          "name": "dihan"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=job requirement : {{ $('Webhook1').item.json.body.job }}\nreume : {{ $json.text }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=## Role\nAnalyze the job requirements and the resume content  provided by the user and Create tailored cover letter and tailored resume.\n\nProvide 2 prompt seperately based on the json output:\n\n{\n\"coverletter\": \"Cover letter content\",\n\"resume\":\"resume content\"\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1024,
+        880
+      ],
+      "id": "16bea091-574b-4e19-b19d-b1848287cdbe",
+      "name": "Job Application Assistant"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "resume_pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -1248,
+        880
+      ],
+      "id": "f4cf76bf-745e-46df-bb63-0e10a460ff04",
+      "name": "Pdf Text Extract"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        224,
+        880
+      ],
+      "id": "2ce4f6a9-bc0c-4ec4-a206-082299f5aaf9",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ai-job",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1472,
+        880
+      ],
+      "id": "154595eb-3d29-4786-a281-42e37f7e192f",
+      "name": "Webhook1",
+      "webhookId": "8143e191-9454-4e9f-8a02-c63d1cc399de"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook1').item.json.body.user_email }}",
+        "subject": "=Thanks for using Kraftven.\nPlease Download your Cover Letter",
+        "emailType": "text",
+        "message": "Thnaks for choosing our service",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "coverletter"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -224,
+        1168
+      ],
+      "id": "7868e865-afe9-4c82-a149-350ed95a1e33",
+      "name": "Send a message2",
+      "webhookId": "97d35dcf-46b5-4b78-bb74-a48885cf994f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qXR7EVKkUSeeKuQ9",
+          "name": "Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -832,
+        192
+      ],
+      "id": "c2c062d5-aa01-48db-a724-1e09973aee7e",
+      "name": "2.5 flash",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "52VyEvAycOSZZ6mR",
+          "name": "dihan"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=action : {{ $json.body.action }}\nname: {{ $json.body.name }}\nuser_email : {{ $json.body.email }}\npassword: {{ $json.body.password }}",
+        "options": {
+          "systemMessage": "=## role\nyou are an authentication system. who can resgister new user and verify the login using google sheets.\n\n-When the action is register then add the name email and password to the google sheet and send response as \"Register_successfull\"\n-Whe the action is login then verify the user email and password to the sheets and send the message as \"verified\" else \"unverified\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -784,
+        -32
+      ],
+      "id": "bc5655d0-fa0a-45ce-8a42-206fe79f5555",
+      "name": "Authentication Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -368,
+        -32
+      ],
+      "id": "52e37282-3dff-40b9-bc9e-aa47d873c3bd",
+      "name": "verifiy responses"
+    },
+    {
+      "parameters": {
+        "content": "## Authenticator\nA google shhet based authentication system which can regiester new member and verify the login based on the existing user data\n",
+        "height": 528,
+        "width": 1056,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1184,
+        -144
+      ],
+      "typeVersion": 1,
+      "id": "6967519e-82c5-46c8-b614-711d1dedb0c1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Full stack AI Job application Assistant System\n** From users job post/reqirement and existing resume/cv it can provide an updated tailored cover letter and resume",
+        "height": 880,
+        "width": 2080,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1584,
+        512
+      ],
+      "typeVersion": 1,
+      "id": "07a1e798-c3bc-4b3c-949c-32b8a6af2a0e",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "job-ai-auth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1056,
+        -32
+      ],
+      "id": "80833d8e-e235-43aa-b815-27c94e6feb3f",
+      "name": "Authenticator",
+      "webhookId": "7227f3c2-33f4-4078-822a-af1fd11f0c5b"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get rows": {
+      "ai_tool": [
+        [
+          {
+            "node": "Authentication Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "ai_tool": [
+        [
+          {
+            "node": "Authentication Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Coverletter": {
+      "main": [
+        [
+          {
+            "node": "Extract from File2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume": {
+      "main": [
+        [
+          {
+            "node": "Extract from File1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "coverletter html generator": {
+      "main": [
+        [
+          {
+            "node": "Coverletter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "resume html generator": {
+      "main": [
+        [
+          {
+            "node": "Resume",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Custom Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Job Application Assistant",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.5 Flash": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Job Application Assistant",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job Application Assistant": {
+      "main": [
+        [
+          {
+            "node": "coverletter html generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "resume html generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pdf Text Extract": {
+      "main": [
+        [
+          {
+            "node": "Job Application Assistant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook1": {
+      "main": [
+        []
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Pdf Text Extract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.5 flash": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Authentication Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authentication Agent": {
+      "main": [
+        [
+          {
+            "node": "verifiy responses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authenticator": {
+      "main": [
+        [
+          {
+            "node": "Authentication Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "UhhrcWn0oz5002mx"
+  },
+  "versionId": "ffa46c51-f3fe-4056-ad60-b5792514a005",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5f00bba974abf03cb5183d4d65f8a9645a781b04770df6a7d08284fca87d50b3"
+  },
+  "id": "fKMex9w2gYo4uDWQ",
+  "tags": []
+}
